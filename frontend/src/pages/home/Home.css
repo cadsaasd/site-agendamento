@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+.home {
+  @apply relative isolate flex min-h-screen w-full flex-col items-center pb-24;
+
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-secondary) 68%, white) 0%,
+      color-mix(in srgb, var(--color-tertiary) 72%, white) 100%
+    ) top / 100% 120px no-repeat,
+    var(--color-background);
+}
+
+.home-background {
+  @apply pointer-events-none absolute inset-0 -z-10 h-full w-full;
+}
+
+.home-content {
+  @apply relative z-10 flex w-full flex-col items-center;
+}
+
+@media (min-width: 768px) {
+  .home {
+    @apply pt-28 pb-0;
+  }
+}
