@@ -1,0 +1,49 @@
+@media (max-width: 1023px) {
+  .arrow-button {
+    display: none;
+  }
+}
+
+.arrow-button {
+  position: absolute;
+  top: 50%;
+  z-index: 5;
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  transform: translateY(-50%);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: rgb(255 255 255 / 75%);
+  color: var(--color-text-primary);
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgb(73 52 58 / 10%);
+  backdrop-filter: blur(12px);
+}
+
+.arrow-button span {
+  display: block;
+  height: 1em;
+  transform: translateY(-0.12em);
+}
+
+.arrow-button--prev {
+  left: 0.25rem;
+}
+
+.arrow-button--next {
+  right: 0.25rem;
+}
+
+.arrow-button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.arrow-button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}

@@ -1,0 +1,30 @@
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.dots__button {
+  width: 0.5rem;
+  height: 0.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-secondary);
+  opacity: 0.55;
+  cursor: pointer;
+  transition:
+    width 300ms ease,
+    opacity 300ms ease;
+}
+
+.dots__button--active {
+  width: 1.5rem;
+  opacity: 1;
+}
+
+.dots__button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
