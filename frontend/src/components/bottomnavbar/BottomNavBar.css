@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+.bottom-navbar {
+  @apply fixed right-3 left-3 z-50 md:hidden;
+  bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+}
+
+.bottom-navbar__container {
+  @apply grid h-16 items-center px-2;
+  grid-template-columns: 1fr 1.25fr 1.2fr 1.25fr 1fr;
+  border: 1px solid rgb(255 255 255 / 55%);
+  border-radius: var(--radius-lg);
+  background: rgb(255 247 249 / 68%);
+  box-shadow: 0 10px 30px rgb(73 52 58 / 12%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.bottom-navbar__item {
+  @apply relative flex h-full min-w-0 cursor-pointer items-center justify-center border-0 bg-transparent px-2 text-center text-(--color-text-secondary);
+  transition:
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+.bottom-navbar__item:active {
+  transform: scale(0.96);
+}
+
+.bottom-navbar__icon {
+  @apply h-5 w-5 opacity-80;
+}
+
+.bottom-navbar__item--active {
+  color: var(--color-primary);
+}
+
+.bottom-navbar__item--active::after {
+  content: "";
+  @apply absolute bottom-2 h-0.5 w-5 rounded-full;
+  background: var(--color-primary);
+}
+
+.bottom-navbar__item--featured {
+  @apply relative z-10 justify-self-center;
+}
+
+.bottom-navbar__featured-label {
+  @apply flex h-11 items-center justify-center gap-1.5 rounded-full px-3 text-xs font-semibold text-white shadow-lg;
+  background: var(--color-primary);
+  border: 0;
+}
+
+.bottom-navbar__featured-label svg {
+  @apply h-3.5 w-3.5;
+}
+
+.bottom-navbar__item:focus-visible {
+  outline: 2px solid var(--color-primary-light);
+  outline-offset: 2px;
+}

@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+.navbar {
+  @apply fixed top-0 left-0 z-50 hidden h-28 w-full md:block;
+}
+
+.navbar__container {
+  @apply mx-auto flex h-full w-[90%] items-center justify-between px-5 sm:px-8 lg:px-12 xl:px-16;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.navbar__brand {
+  @apply flex items-center text-xl font-bold leading-none text-(--color-primary);
+}
+
+.navbar__menu {
+  @apply hidden items-center gap-32 md:ml-auto md:flex;
+}
+
+.navbar__link {
+  @apply relative flex h-10 items-center justify-center gap-2 text-base font-medium leading-none text-(--color-text-primary) transition-colors duration-300;
+}
+
+.navbar__link::after {
+  content: "";
+  @apply absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 transition-transform duration-300 ease-out;
+  background: var(--color-primary);
+}
+
+.navbar__link:hover,
+.navbar__link:focus-visible {
+  color: var(--color-primary);
+}
+
+.navbar__link:hover::after,
+.navbar__link:focus-visible::after {
+  @apply scale-x-100;
+}
