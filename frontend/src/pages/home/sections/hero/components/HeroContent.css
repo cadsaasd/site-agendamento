@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+.hero-title {
+  @apply text-2xl sm:text-3xl lg:text-5xl xl:text-6xl font-bold;
+  color: var(--color-text-primary);
+}
+
+.hero-content__grid {
+  @apply grid w-full grid-cols-1 items-center justify-items-center gap-8;
+}
+
+.hero-content__card {
+  @apply mx-auto flex w-full max-w-3xl flex-col items-center gap-5 px-4 text-center sm:px-8;
+  background: transparent;
+}
+
+.hero-content__header,
+.hero-content__body {
+  @apply flex flex-col items-center;
+}
+
+.hero-content__header {
+  @apply gap-4;
+}
+
+.hero-content__body {
+  @apply gap-4;
+}
+
+.hero-content__actions {
+  @apply mx-auto flex w-full flex-col items-center justify-center gap-3;
+  @apply sm:flex-row sm:gap-4 min-[769px]:w-fit min-[769px]:gap-6;
+}
+
+.hero-content__button {
+  @apply hidden px-10 py-3 text-base min-[769px]:inline-flex;
+  @apply min-[769px]:px-12 min-[769px]:py-4 min-[769px]:text-lg;
+  border-radius: var(--radius-sm);
+}
+
+.hero-content__button--outline {
+  @apply inline-flex border border-(--color-primary) bg-transparent px-6 py-1.5 text-base shadow-none transition-all duration-300;
+  @apply min-[769px]:px-10 min-[769px]:py-4 min-[769px]:text-lg;
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.hero-content__button--outline:hover {
+  background: var(--color-primary);
+  color: white;
+  box-shadow: 0 4px 10px rgb(73 52 58 / 15%);
+}
+
+.hero-content__quick-info {
+  @apply hidden w-full flex-col items-center justify-center gap-1 text-xs font-medium text-(--color-text-secondary);
+  @apply sm:flex sm:flex-row sm:gap-2 sm:text-sm;
+}
+
+.hero-content__quick-info span[aria-hidden="true"] {
+  @apply hidden text-(--color-primary) sm:inline;
+}
+
+.hero-content__grid {
+  background: transparent;
+}

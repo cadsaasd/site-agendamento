@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+.hero {
+  @apply relative flex min-h-85 w-full flex-col;
+}
+
+.hero-content__grid {
+  @apply flex-1;
+}
+
+@media (min-width: 640px) {
+  .hero {
+    @apply min-h-100;
+  }
+}
+
+@media (min-width: 900px) {
+  .hero {
+    @apply min-h-150;
+  }
+}
+
