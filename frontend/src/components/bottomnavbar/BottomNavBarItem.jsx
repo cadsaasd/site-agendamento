@@ -1,0 +1,44 @@
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { NavLink } from "react-router-dom";
+
+const BottomNavBarItem = ({ item }) => {
+  const className = `bottom-navbar__item${
+    item.featured ? " bottom-navbar__item--featured" : ""
+  }`;
+
+  const content = item.featured ? (
+    <span className="bottom-navbar__featured-label">
+      <FontAwesomeIcon icon={item.icon} aria-hidden="true" />
+      <span>{item.label}</span>
+    </span>
+  ) : (
+    <FontAwesomeIcon
+      className="bottom-navbar__icon"
+      icon={item.icon}
+      aria-hidden="true"
+    />
+  );
+
+  if (item.to) {
+    return (
+      <NavLink
+        to={item.to}
+        end
+        className={({ isActive }) =>
+          `${className}${isActive ? " bottom-navbar__item--active" : ""}`
+        }
+        aria-label={item.label}
+      >
+        {content}
+      </NavLink>
+    );
+  }
+
+  return (
+    <button className={className} type="button" aria-label={item.label}>
+      {content}
+    </button>
+  );
+};
+
+export default BottomNavBarItem;
