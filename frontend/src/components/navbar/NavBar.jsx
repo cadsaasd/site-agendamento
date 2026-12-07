@@ -1,25 +1,26 @@
 import "./NavBar.css";
-
-const navigationItems = [
-  { label: "Início", href: "#inicio" },
-  { label: "Agendamentos", href: "#agendamentos" },
-  { label: "Perfil", href: "#perfil" },
-];
+import { Link } from "react-router-dom";
 
 const NavBar = () => {
   return (
     <header className="navbar glass-style">
       <nav className="navbar__container" aria-label="Navegação principal">
-        <a className="navbar__brand" href="#inicio">
+        <Link to="/" className="navbar__brand">
           Beauty & Care
-        </a>
+        </Link>
 
         <div className="navbar__menu">
-          {navigationItems.map((item) => (
-            <a className="navbar__link" href={item.href} key={item.href}>
-              {item.label}
-            </a>
-          ))}
+          <Link to="/" className="navbar__link">
+            Início
+          </Link>
+
+          <a href="#agendamentos" className="navbar__link">
+            Agendamentos
+          </a>
+
+          <a href="#perfil" className="navbar__link">
+            Perfil
+          </a>
         </div>
       </nav>
     </header>
