@@ -1,5 +1,10 @@
 import "./NavBar.css";
 import { Link } from "react-router-dom";
+import ProfileDropdown from "./profiledropdown/ProfileDropdown";
+
+function handleLogout() {
+  return
+}
 
 const NavBar = () => {
   return (
@@ -18,9 +23,7 @@ const NavBar = () => {
             Agendamentos
           </a>
 
-          <a href="#perfil" className="navbar__link">
-            Perfil
-          </a>
+          <ProfileDropdown onLogout={handleLogout} />
         </div>
       </nav>
     </header>

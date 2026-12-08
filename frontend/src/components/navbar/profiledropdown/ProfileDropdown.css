@@ -1,0 +1,84 @@
+@reference "../../index.css";
+
+/* Main dropdown container */
+.profile-dropdown {
+  @apply relative;
+}
+
+/* Dropdown trigger button */
+.profile-dropdown__trigger {
+  @apply flex items-center gap-2 rounded-full px-4 py-2
+  text-sm font-medium;
+
+  color: var(--color-text-primary);
+}
+
+.profile-dropdown__icon {
+  @apply text-xs transition-transform duration-200;
+  color: var(--color-text-secondary);
+}
+
+.profile-dropdown__icon--open {
+  @apply rotate-180;
+}
+
+/* Dropdown content container */
+.profile-dropdown__content {
+  @apply absolute right-0 top-full z-50 w-52 pt-2
+  transition-all duration-200;
+}
+
+.profile-dropdown__content--open {
+  @apply visible translate-y-0 opacity-100;
+}
+
+.profile-dropdown__content--closed {
+  @apply invisible -translate-y-2 opacity-0;
+}
+
+/* Dropdown menu items */
+.profile-dropdown__menu {
+  @apply flex flex-col gap-1 shadow-lg;
+
+  border-radius: 0.25rem 0.25rem 1rem 1rem;
+  background: var(--color-off-white);
+  box-shadow: 0 10px 15px -3px rgb(73 52 58 / 10%);
+}
+
+/* Links and buttons */
+.profile-dropdown__item {
+  @apply flex items-center gap-3 px-4 py-3
+  text-sm transition-colors;
+
+  color: var(--color-text-primary);
+}
+
+.profile-dropdown__item:hover {
+  background-color: var(--color-soft);
+  border: none;
+}
+
+.profile-dropdown__item-icon {
+  @apply w-4;
+  color: var(--color-primary);
+}
+
+/* Divider before the logout option */
+.profile-dropdown__divider {
+  @apply my-1 border-t;
+  border-color: var(--color-border);
+}
+
+/* Logout button */
+.profile-dropdown__logout {
+  @apply flex w-full items-center gap-3
+  px-4 py-3 text-left text-sm transition-colors;
+
+  color: var(--color-primary);
+}
+
+.profile-dropdown__logout:hover {
+  background-color: var(--color-error-light);
+  color: var(--color-error);
+  border: none;
+}
