@@ -10,7 +10,7 @@
   --color-primary-light: #c98895;
   --color-secondary: #d49ba7;
   --color-tertiary: #daabb5;
-  --color-soft: #efc3ca;
+  --color-soft: #ffdee3;
   --color-off-white: #fff7f9;
 
   /* Text colors */
@@ -21,6 +21,19 @@
   --color-background: var(--color-off-white);
   --color-surface: #ffffff;
   --color-border: #efc3ca;
+
+  /* Alert colors */
+  --color-success: #3d8b68;
+  --color-success-light: #e5f4ec;
+
+  --color-error: #c44955;
+  --color-error-light: #ffb5be;
+
+  --color-warning: #b98535;
+  --color-warning-light: #fff4df;
+
+  --color-info: #527fa6;
+  --color-info-light: #eaf2fa;
 
   /* Glassmorphism */
   --glass-background: rgb(255 255 255 / 30%);
@@ -129,6 +142,19 @@
     box-shadow: 0 8px 24px rgb(73 52 58 / 8%);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
+  }
+  /* Upward expandable panel */
+  .upward-panel {
+    @apply absolute bottom-full left-0 w-full
+    transition-all duration-200;
+  }
+
+  .upward-panel--open {
+    @apply visible translate-y-0 opacity-100;
+  }
+
+  .upward-panel--closed {
+    @apply invisible translate-y-2 opacity-0;
   }
 }
 
