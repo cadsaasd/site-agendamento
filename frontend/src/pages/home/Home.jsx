@@ -25,10 +25,8 @@ const Home = () => {
       </div>
 
       <div className="relative z-10 flex w-full flex-col items-center">
-        <NavBar />
         <Hero />
         <Carousel />
-        <BottomNavBar />
       </div>
     </main>
   );
