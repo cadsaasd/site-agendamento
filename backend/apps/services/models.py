@@ -11,7 +11,7 @@ class Category(models.Model):
         return self.name
 
 
-class Services(models.Model):
+class Service(models.Model):
     name = models.CharField(max_length=100)
     description = models.TextField()
     duration = models.PositiveIntegerField()
