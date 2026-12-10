@@ -3,6 +3,7 @@
 .bottom-navbar {
   @apply fixed bottom-0 left-0 z-50 w-full;
   position: fixed;
+}
 
 .bottom-navbar__container {
   @apply grid h-16 items-center px-2;
