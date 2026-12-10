@@ -3,9 +3,14 @@ from .models import LandingImage
 
 
 class LandingImageSerializer(serializers.ModelSerializer):
+    category = serializers.CharField(
+        source="category.name",
+        read_only=True
+    )
+
     class Meta:
         model = LandingImage
-        fields = ["id", "image", "title", "section"]
+        fields = ["id", "image", "title", "section", "category"]
 
     def to_representation(self, instance):
         data = super().to_representation(instance)
