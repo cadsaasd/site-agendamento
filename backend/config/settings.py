@@ -18,7 +18,7 @@ PROJECT_ROOT = BASE_DIR.parent
 # ENVIRONMENT
 # ==================================================
 
-load_dotenv(PROJECT_ROOT / ".env")
+load_dotenv(BASE_DIR / ".env")
 
 ENVIRONMENT = os.getenv("ENVIRONMENT", "development").lower()
 
