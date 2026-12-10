@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Services, Category
+from .models import Service, Category
 
 # Register your models here.
 
@@ -13,4 +13,4 @@ class CategoryAdmin(admin.ModelAdmin):
 
 
 admin.site.register(Category, CategoryAdmin)
-admin.site.register(Services, ServiceAdmin)
+admin.site.register(Service, ServiceAdmin)
