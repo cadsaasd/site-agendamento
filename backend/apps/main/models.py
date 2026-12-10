@@ -4,7 +4,7 @@ from apps.services.models import Category
 # Create your models here.
 
 
-class LandingImages(models.Model):
+class LandingImage(models.Model):
     class Section(models.TextChoices):
         HERO = "hero", "Hero"
         CAROUSEL = 'carousel', "Carrossel"

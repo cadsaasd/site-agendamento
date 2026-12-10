@@ -1,10 +1,10 @@
 from django.contrib import admin
-from .models import LandingImages
+from .models import LandingImage
 # Register your models here.
 
 
-class LandingImagesAdmin(admin.ModelAdmin):
+class LandingImageAdmin(admin.ModelAdmin):
     ...
 
 
-admin.site.register(LandingImages, LandingImagesAdmin)
+admin.site.register(LandingImage, LandingImageAdmin)
