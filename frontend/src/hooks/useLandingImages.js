@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
-import { getWorkItems } from "../services/workGalleryService";
+import { getImages } from "../services/landingImages";
 
-export function useWorkItems() {
+export function useLandingImages(section) {
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -15,13 +15,14 @@ export function useWorkItems() {
       setError(null);
 
       try {
-        const result = await getWorkItems();
+        const result = await getImages(section);
+
         if (!cancelled) {
-          setData([...result].sort((a, b) => a.order - b.order));
+          setData(result);
         }
-      } catch (loadError) {
+      } catch (error) {
         if (!cancelled) {
-          setError(loadError);
+          setError(error);
         }
       } finally {
         if (!cancelled) {
@@ -31,13 +32,14 @@ export function useWorkItems() {
     }
 
     load();
+
     return () => {
       cancelled = true;
     };
-  }, [version]);
+  }, [section, version]);
 
   const reload = useCallback(() => {
-    setVersion((currentValue) => currentValue + 1);
+    setVersion((current) => current + 1);
   }, []);
 
   return { data, loading, error, reload };
