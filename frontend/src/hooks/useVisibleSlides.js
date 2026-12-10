@@ -16,6 +16,7 @@ export function useVisibleSlides() {
 
   useEffect(() => {
     const media = window.matchMedia(mediaQuery);
+
     function handleChange(event) {
       setVisibleCount(
         event.matches ? DESKTOP_VISIBLE_COUNT : MOBILE_VISIBLE_COUNT,
@@ -23,6 +24,7 @@ export function useVisibleSlides() {
     }
 
     media.addEventListener("change", handleChange);
+
     return () => media.removeEventListener("change", handleChange);
   }, [mediaQuery]);
 

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useWorkItems } from "../../../../hooks/useWorkItems";
+import { useLandingImages } from "../../../../hooks/useLandingImages";
 import { useVisibleSlides } from "../../../../hooks/useVisibleSlides";
 import Slide from "./components/Slide";
 import ArrowButton from "./components/ArrowButton";
@@ -9,7 +9,7 @@ import "./Carousel.css";
 export const SWIPE_THRESHOLD = 50;
 
 const Carousel = () => {
-  const { data, loading, error, reload } = useWorkItems();
+  const { data, loading, error, reload } = useLandingImages("carousel");
   const visibleCount = useVisibleSlides();
 
   const [activeIndex, setActiveIndex] = useState(visibleCount);
