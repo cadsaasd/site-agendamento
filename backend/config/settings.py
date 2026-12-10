@@ -1,8 +1,3 @@
-
-"""
-Django settings for config project.
-"""
-
 import os
 from pathlib import Path
 
@@ -86,6 +81,8 @@ INSTALLED_APPS = [
 
     "rest_framework",
     "corsheaders",
+    "cloudinary_storage",
+    "cloudinary",
 
     "apps.accounts.apps.AccountsConfig",
     "apps.main.apps.MainConfig",
@@ -234,6 +231,21 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 
 MEDIA_URL = "media/"
 MEDIA_ROOT = BASE_DIR / "media"
+
+STORAGES = {
+    "default": {
+        "BACKEND": "cloudinary_storage.storage.MediaCloudinaryStorage",
+    },
+    "staticfiles": {
+        "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage",
+    },
+}
+
+CLOUDINARY_STORAGE = {
+    'CLOUD_NAME': os.getenv("CLOUD_NAME"),
+    'API_KEY': os.getenv("CLOUD_API_KEY"),
+    'API_SECRET': os.getenv("CLOUD_API_SECRET")
+}
 
 
 # ==================================================
