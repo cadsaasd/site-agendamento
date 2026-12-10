@@ -4,7 +4,7 @@ from rest_framework import status
 
 from .models import LandingImage
 from .serializers import LandingImageSerializer
-from itertools import zip_longest
+from itertools import zip_longest, islice
 
 
 class LandingImageListView(APIView):
@@ -52,7 +52,10 @@ class LandingImageListView(APIView):
 
         carousel_images = []
 
-        for nail, lash in zip_longest(nails_images, lash_brow_images):
+        for nail, lash in islice(
+            zip_longest(nails_images, lash_brow_images),
+            3
+        ):
             if nail:
                 carousel_images.append(nail)
             if lash:
