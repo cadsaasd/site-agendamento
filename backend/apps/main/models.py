@@ -11,6 +11,7 @@ class LandingImage(models.Model):
 
     image = models.ImageField(upload_to="landing/")
     section = models.CharField(max_length=10, choices=Section.choices)
+    title = models.CharField(max_length=100, blank=True)
     category = models.ForeignKey(
         Category,
         on_delete=models.PROTECT,
