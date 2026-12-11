@@ -3,6 +3,7 @@ import NavBar from "../../components/navbar/NavBar";
 import BottomNavBar from "../../components/bottomnavbar/BottomNavBar";
 import Hero from "./sections/hero/Hero";
 import Carousel from "./sections/carousel/Carousel";
+import Services from "./sections/services/Services"
 import "./Home.css";
 
 const Home = () => {
@@ -27,6 +28,7 @@ const Home = () => {
       <div className="relative z-10 flex w-full flex-col items-center">
         <Hero />
         <Carousel />
+        <Services />
       </div>
     </main>
   );

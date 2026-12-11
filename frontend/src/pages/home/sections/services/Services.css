@@ -1,0 +1,66 @@
+@reference "tailwindcss";
+
+@layer components {
+  .services-section {
+    @apply mx-auto w-full max-w-[90%] px-4 py-12;
+    border-radius: var(--radius-lg);
+  }
+
+  .services-section__title {
+    @apply mb-6 text-center;
+  }
+
+  .services-section__panel {
+    @apply mt-6 grid gap-3;
+    @apply focus-visible:outline-2 focus-visible:outline-offset-4;
+    outline-color: var(--color-primary);
+  }
+
+  .services-section__empty {
+    color: var(--color-text-secondary);
+  }
+
+  .services-section__error {
+    @apply rounded-xl border p-4 text-sm;
+    color: var(--color-error);
+    border-color: var(--color-error);
+    background-color: var(--color-error-light);
+  }
+
+  .services-section__retry {
+    @apply mt-2 cursor-pointer font-semibold underline underline-offset-2;
+  }
+
+  .services-section__skeleton {
+    @apply animate-pulse;
+  }
+
+  .services-section__skeleton-tabs {
+    @apply h-12 rounded-xl;
+    background-color: var(--color-soft);
+  }
+
+  .services-section__skeleton-grid {
+    @apply mt-6 grid gap-3;
+  }
+
+  .services-section__skeleton-card {
+    @apply h-24 rounded-xl;
+    background-color: var(--color-soft);
+  }
+}
+
+@media (min-width: 640px) {
+  .services-section {
+    @apply py-16;
+  }
+
+  .services-section__title {
+    @apply text-3xl;
+  }
+
+  .services-section__panel,
+  .services-section__skeleton-grid {
+    @apply grid-cols-2;
+  }
+}

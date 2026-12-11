@@ -1,0 +1,49 @@
+@reference "tailwindcss";
+
+@layer components {
+  .category-tabs {
+    @apply flex gap-1 rounded-xl p-1;
+    background: var(--color-soft);
+    border: 1px solid var(--color-border);
+  }
+
+  .category-tabs--scrollable {
+    @apply snap-x overflow-x-auto;
+    scrollbar-width: none;
+  }
+
+  .category-tabs--scrollable::-webkit-scrollbar {
+    display: none;
+  }
+
+  .category-tabs__item {
+    @apply min-h-11 whitespace-nowrap rounded-lg px-4 text-sm font-medium transition-all duration-200;
+    @apply focus-visible:outline-2 focus-visible:outline-offset-2;
+
+    color: var(--color-text-secondary);
+  }
+
+  .category-tabs__item:focus-visible {
+    outline-color: var(--color-primary);
+  }
+
+  .category-tabs__item--scrollable {
+    @apply flex-none snap-center;
+  }
+
+  .category-tabs:not(.category-tabs--scrollable) .category-tabs__item {
+    @apply flex-1;
+  }
+
+  .category-tabs__item--active {
+    background: var(--color-surface);
+    color: var(--color-primary);
+    box-shadow: 0 2px 6px rgb(73 52 58 / 8%);
+  }
+
+  .category-tabs__item--inactive {
+    @apply hover:bg-white/40;
+
+    color: var(--color-text-secondary);
+  }
+}
