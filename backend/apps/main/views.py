@@ -35,10 +35,11 @@ class LandingImageListView(APIView):
         return None
 
     def get_images(self, section):
-        images = LandingImage.objects.filter(
+        images = LandingImage.objects.select_related("category").filter(
             is_active=True,
             section=section
         ).order_by("order")
+
         return images
 
     def carousel_images_list(self, images):

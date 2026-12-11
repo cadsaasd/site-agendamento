@@ -9,7 +9,7 @@ from .serializers import ServiceSerializer
 
 class ServiceListView(APIView):
     def get(self, request):
-        services = Service.objects.all()
+        services = Service.objects.select_related("category")
         serializer = ServiceSerializer(services, many=True)
 
         return Response(serializer.data)
