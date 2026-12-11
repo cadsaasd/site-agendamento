@@ -5,7 +5,7 @@ from django.db import models
 
 class Category(models.Model):
     name = models.CharField(max_length=100)
-    slug = models.SlugField(max_length=100, unique=True, null=True)
+    slug = models.SlugField(max_length=100, unique=True)
 
     def __str__(self):
         return self.name
@@ -24,14 +24,3 @@ class Service(models.Model):
 
     def __str__(self):
         return f'{self.name}-{self.category}'
-
-    def format_duration(self):
-        hours = self.duration // 60
-        minutes = self.duration % 60
-
-        if hours and minutes:
-            return f"{hours}h {minutes}min"
-        elif hours:
-            return f"{hours}h"
-        else:
-            return f"{minutes}min"
