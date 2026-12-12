@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faUser,
-  faClockRotateLeft,
   faArrowRightFromBracket,
   faChevronDown,
 } from "@fortawesome/free-solid-svg-icons";

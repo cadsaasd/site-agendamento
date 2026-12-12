@@ -1,6 +1,4 @@
-import Aurora from "../../components/Aurora/Aurora";
-import NavBar from "../../components/navbar/NavBar";
-import BottomNavBar from "../../components/bottomnavbar/BottomNavBar";
+import Aurora from "../../components/aurora/Aurora";
 import Hero from "./sections/hero/Hero";
 import Carousel from "./sections/carousel/Carousel";
 import Services from "./sections/services/Services"
