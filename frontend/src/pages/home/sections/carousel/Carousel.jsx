@@ -42,14 +42,22 @@ const Carousel = () => {
 
   // Resets position when the number of visible slides changes.
   useEffect(() => {
-    setTransitionEnabled(false);
-    setActiveIndex(loopAvailable ? visibleCount : 0);
+    let resetFrameId;
+    let transitionFrameId;
 
-    window.requestAnimationFrame(() => {
-      window.requestAnimationFrame(() => {
+    resetFrameId = window.requestAnimationFrame(() => {
+      setTransitionEnabled(false);
+      setActiveIndex(loopAvailable ? visibleCount : 0);
+
+      transitionFrameId = window.requestAnimationFrame(() => {
         setTransitionEnabled(true);
       });
     });
+
+    return () => {
+      window.cancelAnimationFrame(resetFrameId);
+      window.cancelAnimationFrame(transitionFrameId);
+    };
   }, [data.length, visibleCount, loopAvailable]);
 
   // Fallback for reduced motion devices.
