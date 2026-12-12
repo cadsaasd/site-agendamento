@@ -56,3 +56,8 @@ lerna-debug.log*
 .env.*.local
 *.local
 !.env.example
+
+# Coverage
+.coverage
+.coverage.*
+htmlcov/
