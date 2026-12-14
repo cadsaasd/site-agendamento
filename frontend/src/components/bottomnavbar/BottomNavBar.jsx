@@ -1,4 +1,6 @@
-import { useRef, useState } from "react";
+import { useRef } from "react";
+
+import useDisclosure from "../../hooks/useDisclosure";
 
 import BottomNavBarItem from "./BottomNavBarItem";
 import bottomNavBarItems from "./bottomNavBarItems";
@@ -7,24 +9,16 @@ import ProfileMenu from "./profilemenu/ProfileMenu";
 import "./BottomNavBar.css";
 
 const BottomNavBar = ({ onLogout }) => {
-  const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false);
+  const { isOpen, toggle, close } = useDisclosure();
 
   const profileTriggerRef = useRef(null);
-
-  const handleProfileClick = () => {
-    setIsProfileMenuOpen((prev) => !prev);
-  };
-
-  const handleProfileClose = () => {
-    setIsProfileMenuOpen(false);
-  };
 
   return (
     <nav className="bottom-navbar" aria-label="Navegação móvel">
       <ProfileMenu
-        isOpen={isProfileMenuOpen}
+        isOpen={isOpen}
         onLogout={onLogout}
-        onClose={handleProfileClose}
+        onClose={close}
         triggerRef={profileTriggerRef}
       />
 
@@ -33,8 +27,8 @@ const BottomNavBar = ({ onLogout }) => {
           <BottomNavBarItem
             key={item.id}
             item={item}
-            onClick={item.id === "perfil" ? handleProfileClick : undefined}
-            isExpanded={item.id === "perfil" ? isProfileMenuOpen : undefined}
+            onClick={item.id === "perfil" ? toggle : undefined}
+            isExpanded={item.id === "perfil" ? isOpen : undefined}
             triggerRef={item.id === "perfil" ? profileTriggerRef : undefined}
           />
         ))}
