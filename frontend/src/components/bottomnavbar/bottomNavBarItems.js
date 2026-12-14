@@ -7,12 +7,19 @@ import {
 
 import { faPlus } from "@fortawesome/free-solid-svg-icons";
 
+import ProfileMenuNavItem from "./profilemenu/ProfileMenuNavItem";
+
 const bottomNavBarItems = [
   { id: "inicio", label: "Início", icon: faHouse, to: "/" },
   { id: "agendamentos", label: "Agendamentos", icon: faCalendarCheck },
   { id: "agendar", label: "Agendar", icon: faPlus, featured: true },
   { id: "mensagens", label: "Mensagens", icon: faComment },
-  { id: "perfil", label: "Perfil", icon: faUser },
+  {
+    id: "perfil",
+    label: "Perfil",
+    icon: faUser,
+    component: ProfileMenuNavItem,
+  },
 ];
 
 export default bottomNavBarItems;

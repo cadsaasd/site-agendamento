@@ -5,24 +5,16 @@ import {
   faArrowRightFromBracket,
 } from "@fortawesome/free-solid-svg-icons";
 
-import UpwardPanel from "../../ui/upwardpanel/UpwardPanel";
-
 import "./ProfileMenu.css";
 
-const ProfileMenu = ({ isOpen, onLogout, onClose, triggerRef }) => {
+const ProfileMenu = ({ onLogout, onClose }) => {
   const handleLogout = () => {
     onClose?.();
     onLogout?.();
   };
 
   return (
-    <UpwardPanel
-      id="profile-menu"
-      isOpen={isOpen}
-      onClose={onClose}
-      triggerRef={triggerRef}
-      className="profile-menu"
-    >
+    <>
       <Link to="/perfil" className="profile-menu__item" onClick={onClose}>
         <FontAwesomeIcon icon={faUser} aria-hidden="true" />
         <span>Meu perfil</span>
@@ -36,7 +28,7 @@ const ProfileMenu = ({ isOpen, onLogout, onClose, triggerRef }) => {
         <FontAwesomeIcon icon={faArrowRightFromBracket} aria-hidden="true" />
         <span>Sair</span>
       </button>
-    </UpwardPanel>
+    </>
   );
 };
 

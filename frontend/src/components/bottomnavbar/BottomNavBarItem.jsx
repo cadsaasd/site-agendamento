@@ -1,7 +1,13 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { NavLink } from "react-router-dom";
 
-const BottomNavBarItem = ({ item, onClick, isExpanded, triggerRef }) => {
+const BottomNavBarItem = ({
+  item,
+  onClick,
+  isExpanded,
+  ariaControls,
+  triggerRef,
+}) => {
   const className = `bottom-navbar__item${
     item.featured ? " bottom-navbar__item--featured" : ""
   }`;
@@ -42,7 +48,7 @@ const BottomNavBarItem = ({ item, onClick, isExpanded, triggerRef }) => {
       onClick={onClick}
       aria-label={item.label}
       aria-expanded={isExpanded}
-      aria-controls={item.id === "perfil" ? "profile-menu" : undefined}
+      aria-controls={ariaControls}
     >
       {content}
     </button>
