@@ -4,7 +4,7 @@ import ProfileMenu from "./ProfileMenu";
 const ProfileMenuNavItem = ({ item, onLogout }) => {
   return (
     <BottomNavBarPanel item={item} panelClassName="profile-menu">
-      <ProfileMenu onLogout={onLogout} />
+      {(close) => <ProfileMenu onLogout={onLogout} onClose={close} />}
     </BottomNavBarPanel>
   );
 };

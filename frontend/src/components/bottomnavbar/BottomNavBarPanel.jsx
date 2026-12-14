@@ -28,7 +28,7 @@ const BottomNavBarPanel = ({ item, children, panelClassName = "" }) => {
         triggerRef={triggerRef}
         className={panelClassName}
       >
-        {children}
+        {typeof children === "function" ? children(close) : children}
       </UpwardPanel>
     </>
   );
