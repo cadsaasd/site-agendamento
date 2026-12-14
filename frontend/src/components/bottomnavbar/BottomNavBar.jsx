@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import BottomNavBarItem from "./BottomNavBarItem";
 import bottomNavBarItems from "./bottomNavBarItems";
@@ -8,6 +8,8 @@ import "./BottomNavBar.css";
 
 const BottomNavBar = ({ onLogout }) => {
   const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false);
+
+  const profileTriggerRef = useRef(null);
 
   const handleProfileClick = () => {
     setIsProfileMenuOpen((prev) => !prev);
@@ -23,6 +25,7 @@ const BottomNavBar = ({ onLogout }) => {
         isOpen={isProfileMenuOpen}
         onLogout={onLogout}
         onClose={handleProfileClose}
+        triggerRef={profileTriggerRef}
       />
 
       <div className="bottom-navbar__container">
@@ -32,6 +35,7 @@ const BottomNavBar = ({ onLogout }) => {
             item={item}
             onClick={item.id === "perfil" ? handleProfileClick : undefined}
             isExpanded={item.id === "perfil" ? isProfileMenuOpen : undefined}
+            triggerRef={item.id === "perfil" ? profileTriggerRef : undefined}
           />
         ))}
       </div>

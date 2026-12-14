@@ -1,0 +1,13 @@
+@reference "../../../index.css";
+
+.upward-panel {
+  @apply absolute bottom-full left-0 w-full transition-all duration-200;
+}
+
+.upward-panel--open {
+  @apply visible translate-y-0 opacity-100;
+}
+
+.upward-panel--closed {
+  @apply invisible translate-y-2 opacity-0;
+}

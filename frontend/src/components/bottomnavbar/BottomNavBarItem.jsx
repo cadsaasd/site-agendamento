@@ -1,7 +1,7 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { NavLink } from "react-router-dom";
 
-const BottomNavBarItem = ({ item, onClick, isExpanded }) => {
+const BottomNavBarItem = ({ item, onClick, isExpanded, triggerRef }) => {
   const className = `bottom-navbar__item${
     item.featured ? " bottom-navbar__item--featured" : ""
   }`;
@@ -36,6 +36,7 @@ const BottomNavBarItem = ({ item, onClick, isExpanded }) => {
 
   return (
     <button
+      ref={triggerRef}
       className={className}
       type="button"
       onClick={onClick}
