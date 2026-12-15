@@ -5,11 +5,19 @@ import useDisclosure from "../../hooks/useDisclosure";
 import BottomNavBarItem from "./BottomNavBarItem";
 import UpwardPanel from "../ui/upwardpanel/UpwardPanel";
 
-const BottomNavBarPanel = ({ item, children, panelClassName = "" }) => {
+const BottomNavBarPanel = ({
+  item,
+  children,
+  panelClassName = "",
+  unmountOnClose = false,
+}) => {
   const { isOpen, toggle, close } = useDisclosure();
   const triggerRef = useRef(null);
 
   const panelId = `${item.id}-panel`;
+
+  const panelContent =
+    typeof children === "function" ? children(close) : children;
 
   return (
     <>
@@ -28,7 +36,7 @@ const BottomNavBarPanel = ({ item, children, panelClassName = "" }) => {
         triggerRef={triggerRef}
         className={panelClassName}
       >
-        {typeof children === "function" ? children(close) : children}
+        {!unmountOnClose || isOpen ? panelContent : null}
       </UpwardPanel>
     </>
   );
