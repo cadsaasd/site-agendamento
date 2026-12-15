@@ -1,37 +1,13 @@
-import { useEffect, useState } from "react";
-import { getServiceCategories } from "../services/services";
+import { useContext } from "react";
+
+import ServicesContext from "../contexts/services/ServicesContext";
 
 export function useServices() {
-  const [categories, setCategories] = useState([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState(null);
-  const [reloadKey, setReloadKey] = useState(0);
+  const context = useContext(ServicesContext);
 
-  useEffect(() => {
-    let ignore = false;
+  if (!context) {
+    throw new Error("useServices must be used within ServicesProvider.");
+  }
 
-    async function load() {
-      setIsLoading(true);
-      setError(null);
-
-      try {
-        const data = await getServiceCategories();
-        if (!ignore) setCategories(data);
-      } catch (err) {
-        if (!ignore) setError(err);
-      } finally {
-        if (!ignore) setIsLoading(false);
-      }
-    }
-
-    load();
-
-    return () => {
-      ignore = true;
-    };
-  }, [reloadKey]);
-
-  const refetch = () => setReloadKey((key) => key + 1);
-
-  return { categories, isLoading, error, refetch };
+  return context;
 }
