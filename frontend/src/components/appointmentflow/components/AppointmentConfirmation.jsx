@@ -1,13 +1,6 @@
 import { formatDuration, formatPrice } from "../../../utils/formatters";
 
-function AppointmentConfirmation({
-  appointmentData,
-  category,
-  service,
-  additionalServices,
-  totalDuration,
-  totalPrice,
-}) {
+function AppointmentConfirmation({ appointmentData, category, service }) {
   const formattedDate = new Date(
     `${appointmentData.date}T12:00:00`,
   ).toLocaleDateString("pt-BR", {
@@ -38,27 +31,10 @@ function AppointmentConfirmation({
           </span>
         </div>
 
-        {additionalServices.length > 0 && (
-          <div className="appointment-confirmation__item">
-            <span className="appointment-confirmation__label">
-              Serviços adicionais
-            </span>
-
-            {additionalServices.map((additionalService) => (
-              <span
-                key={additionalService.id}
-                className="appointment-confirmation__value"
-              >
-                {additionalService.name}
-              </span>
-            ))}
-          </div>
-        )}
-
         <div className="appointment-confirmation__item">
-          <span className="appointment-confirmation__label">Duração total</span>
+          <span className="appointment-confirmation__label">Duração</span>
           <span className="appointment-confirmation__value">
-            {formatDuration(totalDuration)}
+            {formatDuration(service.durationMinutes)}
           </span>
         </div>
 
@@ -78,8 +54,8 @@ function AppointmentConfirmation({
       </div>
 
       <div className="appointment-confirmation__total">
-        <span>Valor total</span>
-        <strong>{formatPrice(totalPrice)}</strong>
+        <span>Valor do serviço</span>
+        <strong>{formatPrice(service.price)}</strong>
       </div>
     </div>
   );

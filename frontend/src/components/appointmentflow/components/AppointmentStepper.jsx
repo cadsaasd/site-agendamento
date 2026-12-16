@@ -1,11 +1,23 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faCheck } from "@fortawesome/free-solid-svg-icons";
+import {
+  faLayerGroup,
+  faScissors,
+  faCalendarDays,
+  faClipboardCheck,
+  faCheck,
+} from "@fortawesome/free-solid-svg-icons";
 
 import { AnimatePresence, motion } from "motion/react";
 
-function AppointmentStepper({ steps, activeStep }) {
-  const progress =
-    steps.length > 1 ? (activeStep / (steps.length - 1)) * 100 : 0;
+const steps = [
+  { title: "Categoria", icon: faLayerGroup },
+  { title: "Serviço", icon: faScissors },
+  { title: "Data e horário", icon: faCalendarDays },
+  { title: "Resumo", icon: faClipboardCheck },
+];
+
+function AppointmentStepper({ activeStep }) {
+  const progress = (activeStep / (steps.length - 1)) * 100;
 
   return (
     <div className="appointment-stepper">
@@ -22,7 +34,7 @@ function AppointmentStepper({ steps, activeStep }) {
           const isCompleted = index < activeStep;
 
           return (
-            <div key={step.label} className="appointment-stepper__item">
+            <div key={step.title} className="appointment-stepper__item">
               <div
                 className={[
                   "appointment-stepper__circle",
@@ -71,7 +83,7 @@ function AppointmentStepper({ steps, activeStep }) {
                   .filter(Boolean)
                   .join(" ")}
               >
-                {step.label}
+                {step.title}
               </span>
             </div>
           );

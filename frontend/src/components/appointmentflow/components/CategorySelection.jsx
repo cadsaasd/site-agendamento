@@ -1,7 +1,7 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCheck } from "@fortawesome/free-solid-svg-icons";
 
-function CategorySelection({ categories, selectedCategoryId, onSelect }) {
+function CategorySelection({ categories, selectedCategorySlug, onSelect }) {
   if (!categories.length) {
     return (
       <p className="appointment-flow__message">
@@ -13,7 +13,7 @@ function CategorySelection({ categories, selectedCategoryId, onSelect }) {
   return (
     <div className="category-selection">
       {categories.map((category) => {
-        const isSelected = selectedCategoryId === category.id;
+        const isSelected = selectedCategorySlug === category.id;
 
         return (
           <button
