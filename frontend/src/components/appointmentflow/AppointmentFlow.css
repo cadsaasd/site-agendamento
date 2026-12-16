@@ -1,3 +1,4 @@
+
 @reference "../../index.css";
 
 /* ========================================
@@ -215,7 +216,7 @@
 }
 
 .appointment-flow__button--primary:hover:not(:disabled) {
-  background: var(--color-primary-light);
+  background: var(--color-primary);
 }
 
 .appointment-flow__button--confirm {

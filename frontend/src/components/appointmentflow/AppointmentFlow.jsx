@@ -6,6 +6,11 @@ import {
   faCheck,
   faXmark,
   faRotateRight,
+  faLayerGroup,
+  faScissors,
+  faSliders,
+  faCalendarDays,
+  faClipboardCheck,
 } from "@fortawesome/free-solid-svg-icons";
 
 import { useServices } from "../../hooks/useServices";
@@ -15,6 +20,7 @@ import useAvailableSlots from "../../hooks/appointment/useAvailableSlots";
 import AppointmentStepper from "./components/AppointmentStepper";
 import CategorySelection from "./components/CategorySelection";
 import ServiceSelection from "./components/ServiceSelection";
+import AdditionalServiceSelection from "./components/AdditionalServiceSelection";
 import DateSelection from "./components/DateSelection";
 import TimeSelection from "./components/TimeSelection";
 import AppointmentConfirmation from "./components/AppointmentConfirmation";
@@ -22,36 +28,17 @@ import AppointmentConfirmation from "./components/AppointmentConfirmation";
 import "./AppointmentFlow.css";
 
 const initialData = {
-  category_slug: null,
+  category_id: null,
   service_id: null,
+  additional_service_ids: [],
   date: null,
   time: null,
 };
-
-const steps = [
-  {
-    title: "Escolha uma categoria",
-    description: "Selecione o tipo de procedimento desejado.",
-  },
-  {
-    title: "Escolha seu serviço",
-    description: "Selecione o serviço que deseja realizar.",
-  },
-  {
-    title: "Escolha data e horário",
-    description: "Selecione uma data e um horário disponível.",
-  },
-  {
-    title: "Confirme seu agendamento",
-    description: "Confira os detalhes antes de finalizar.",
-  },
-];
 
 function AppointmentFlow({ onClose }) {
   const [activeStep, setActiveStep] = useState(0);
   const [appointmentData, setAppointmentData] = useState(initialData);
 
-  // Categories and services shared with the landing page.
   const {
     categories,
     isLoading: servicesLoading,
@@ -59,48 +46,113 @@ function AppointmentFlow({ onClose }) {
     refetch,
   } = useServices();
 
-  // Find the selected category by its slug.
   const selectedCategory = categories.find(
-    (category) => category.id === appointmentData.category_slug,
+    (category) => category.id === appointmentData.category_id,
   );
 
-  // Services are already grouped by category.
   const services = selectedCategory?.services ?? [];
 
-  // Find the selected service by its ID.
   const selectedService = services.find(
     (service) => service.id === appointmentData.service_id,
   );
 
-  // Date and time availability.
+  const additionalServices = selectedService?.additionalServices ?? [];
+
+  const selectedAdditionalServices = additionalServices.filter((service) =>
+    appointmentData.additional_service_ids.includes(service.id),
+  );
+
+  const hasAdditionalServices = additionalServices.length > 0;
+
+  const selectedServiceIds = selectedService
+    ? [
+        selectedService.id,
+        ...selectedAdditionalServices.map((service) => service.id),
+      ]
+    : [];
+
+  // Dynamic steps.
+  const steps = [
+    {
+      title: "Escolha uma categoria",
+      description: "Selecione o tipo de procedimento desejado.",
+      label: "Categoria",
+      icon: faLayerGroup,
+    },
+    {
+      title: "Escolha seu serviço",
+      description: "Selecione o serviço que deseja realizar.",
+      label: "Serviço",
+      icon: faScissors,
+    },
+    ...(hasAdditionalServices
+      ? [
+          {
+            title: "Personalize seu serviço",
+            description: "Escolha os serviços adicionais que deseja incluir.",
+            label: "Personalizar",
+            icon: faSliders,
+          },
+        ]
+      : []),
+    {
+      title: "Escolha data e horário",
+      description: "Selecione uma data e um horário disponível.",
+      label: "Data e horário",
+      icon: faCalendarDays,
+    },
+    {
+      title: "Confirme seu agendamento",
+      description: "Confira os detalhes antes de finalizar.",
+      label: "Resumo",
+      icon: faClipboardCheck,
+    },
+  ];
+
+  const dateStepIndex = hasAdditionalServices ? 3 : 2;
+  const confirmationStepIndex = dateStepIndex + 1;
+
+  // Calculate total duration and price.
+  const totalDuration = selectedServicesDuration(
+    selectedService,
+    selectedAdditionalServices,
+  );
+
+  const totalPrice = selectedServicesPrice(
+    selectedService,
+    selectedAdditionalServices,
+  );
+
+  // Availability.
   const {
     dates,
     isLoading: datesLoading,
     error: datesError,
-  } = useAvailableDates(appointmentData.service_id);
+  } = useAvailableDates(selectedServiceIds);
 
   const {
     slots,
     isLoading: slotsLoading,
     error: slotsError,
-  } = useAvailableSlots(appointmentData.date, appointmentData.service_id);
+  } = useAvailableSlots(appointmentData.date, selectedServiceIds);
 
-  // Handle category selection.
-  const handleCategorySelect = (categorySlug) => {
+  // Category selection.
+  const handleCategorySelect = (categoryId) => {
     setAppointmentData((prev) => {
-      if (prev.category_slug === categorySlug) return prev;
+      if (prev.category_id === categoryId) return prev;
 
       return {
         ...prev,
-        category_slug: categorySlug,
+        category_id: categoryId,
         service_id: null,
+        additional_service_ids: [],
         date: null,
         time: null,
       };
     });
   };
 
-  // Handle service selection.
+  // Main service selection.
   const handleServiceSelect = (serviceId) => {
     setAppointmentData((prev) => {
       if (prev.service_id === serviceId) return prev;
@@ -108,13 +160,32 @@ function AppointmentFlow({ onClose }) {
       return {
         ...prev,
         service_id: serviceId,
+        additional_service_ids: [],
         date: null,
         time: null,
       };
     });
   };
 
-  // Handle date selection.
+  // Additional service selection.
+  const handleAdditionalServiceToggle = (serviceId) => {
+    setAppointmentData((prev) => {
+      const isSelected = prev.additional_service_ids.includes(serviceId);
+
+      const additionalServiceIds = isSelected
+        ? prev.additional_service_ids.filter((id) => id !== serviceId)
+        : [...prev.additional_service_ids, serviceId];
+
+      return {
+        ...prev,
+        additional_service_ids: additionalServiceIds,
+        date: null,
+        time: null,
+      };
+    });
+  };
+
+  // Date selection.
   const handleDateSelect = (date) => {
     setAppointmentData((prev) => {
       if (prev.date === date) return prev;
@@ -127,7 +198,7 @@ function AppointmentFlow({ onClose }) {
     });
   };
 
-  // Handle time selection.
+  // Time selection.
   const handleTimeSelect = (time) => {
     setAppointmentData((prev) => ({
       ...prev,
@@ -135,50 +206,57 @@ function AppointmentFlow({ onClose }) {
     }));
   };
 
-  // Validate the current step.
+  // Validate current step.
   const isStepValid = () => {
-    switch (activeStep) {
-      case 0:
-        return Boolean(appointmentData.category_slug && selectedCategory);
-
-      case 1:
-        return Boolean(appointmentData.service_id && selectedService);
-
-      case 2:
-        return (
-          Boolean(
-            appointmentData.date &&
-            dates.includes(appointmentData.date) &&
-            appointmentData.time &&
-            slots.includes(appointmentData.time),
-          ) &&
-          !datesLoading &&
-          !slotsLoading &&
-          !datesError &&
-          !slotsError
-        );
-
-      case 3:
-        return Boolean(
-          selectedCategory &&
-          selectedService &&
-          appointmentData.date &&
-          appointmentData.time,
-        );
-
-      default:
-        return false;
+    if (activeStep === 0) {
+      return Boolean(appointmentData.category_id && selectedCategory);
     }
+
+    if (activeStep === 1) {
+      return Boolean(appointmentData.service_id && selectedService);
+    }
+
+    if (hasAdditionalServices && activeStep === 2) {
+      return appointmentData.additional_service_ids.every((id) =>
+        additionalServices.some((service) => service.id === id),
+      );
+    }
+
+    if (activeStep === dateStepIndex) {
+      return (
+        Boolean(
+          appointmentData.date &&
+          dates.includes(appointmentData.date) &&
+          appointmentData.time &&
+          slots.includes(appointmentData.time),
+        ) &&
+        !datesLoading &&
+        !slotsLoading &&
+        !datesError &&
+        !slotsError
+      );
+    }
+
+    if (activeStep === confirmationStepIndex) {
+      return Boolean(
+        selectedCategory &&
+        selectedService &&
+        appointmentData.date &&
+        appointmentData.time,
+      );
+    }
+
+    return false;
   };
 
   const isLoading =
     activeStep <= 1
       ? servicesLoading
-      : activeStep === 2
+      : activeStep === dateStepIndex
         ? datesLoading || (Boolean(appointmentData.date) && slotsLoading)
         : false;
 
-  // Proceed only when the current step is valid.
+  // Navigation.
   const handleNext = () => {
     if (!isStepValid() || isLoading) return;
 
@@ -189,19 +267,21 @@ function AppointmentFlow({ onClose }) {
     setActiveStep((prev) => Math.max(prev - 1, 0));
   };
 
-  // Demo confirmation.
-  // The summary step does not require a new selection or card interaction.
+  // Appointment confirmation.
   const handleConfirm = () => {
+    if (!isStepValid()) return;
+
     const payload = {
       service_id: appointmentData.service_id,
+      additional_service_ids: appointmentData.additional_service_ids,
       date: appointmentData.date,
       time: appointmentData.time,
     };
 
-    // TODO(API): Send the payload to POST /api/appointments/.
-    // TODO(API): Wait for the Django response.
+    // TODO(API): Send payload to POST /api/appointments/.
+    // TODO(API): Wait for Django response.
     // TODO(API): Handle scheduling conflicts and validation errors.
-    // TODO(API): Close the panel only after server confirmation.
+    // TODO(API): Close panel only after server confirmation.
 
     console.log("Appointment payload:", payload);
   };
@@ -237,7 +317,7 @@ function AppointmentFlow({ onClose }) {
         return (
           <CategorySelection
             categories={categories}
-            selectedCategorySlug={appointmentData.category_slug}
+            selectedCategoryId={appointmentData.category_id}
             onSelect={handleCategorySelect}
           />
         );
@@ -275,54 +355,74 @@ function AppointmentFlow({ onClose }) {
         );
 
       case 2:
-        return (
-          <div className="appointment-flow__date-time">
-            <div className="appointment-flow__section">
-              <h3 className="appointment-flow__section-title">
-                Selecione uma data
-              </h3>
+        if (hasAdditionalServices) {
+          return (
+            <AdditionalServiceSelection
+              services={additionalServices}
+              selectedServiceIds={appointmentData.additional_service_ids}
+              onToggle={handleAdditionalServiceToggle}
+            />
+          );
+        }
 
-              <DateSelection
-                dates={dates}
-                selectedDate={appointmentData.date}
-                onSelect={handleDateSelect}
-                isLoading={datesLoading}
-                error={datesError}
-              />
-            </div>
-
-            {appointmentData.date && (
-              <div className="appointment-flow__section">
-                <h3 className="appointment-flow__section-title">
-                  Horários disponíveis
-                </h3>
-
-                <TimeSelection
-                  slots={slots}
-                  selectedTime={appointmentData.time}
-                  onSelect={handleTimeSelect}
-                  isLoading={slotsLoading}
-                  error={slotsError}
-                />
-              </div>
-            )}
-          </div>
-        );
-
-      case 3:
-        if (!selectedCategory || !selectedService) return null;
-
-        return (
-          <AppointmentConfirmation
-            appointmentData={appointmentData}
-            category={selectedCategory}
-            service={selectedService}
-          />
-        );
+        return null;
 
       default:
-        return null;
+        break;
     }
+
+    if (activeStep === dateStepIndex) {
+      return (
+        <div className="appointment-flow__date-time">
+          <div className="appointment-flow__section">
+            <h3 className="appointment-flow__section-title">
+              Selecione uma data
+            </h3>
+
+            <DateSelection
+              dates={dates}
+              selectedDate={appointmentData.date}
+              onSelect={handleDateSelect}
+              isLoading={datesLoading}
+              error={datesError}
+            />
+          </div>
+
+          {appointmentData.date && (
+            <div className="appointment-flow__section">
+              <h3 className="appointment-flow__section-title">
+                Horários disponíveis
+              </h3>
+
+              <TimeSelection
+                slots={slots}
+                selectedTime={appointmentData.time}
+                onSelect={handleTimeSelect}
+                isLoading={slotsLoading}
+                error={slotsError}
+              />
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    if (activeStep === confirmationStepIndex) {
+      if (!selectedCategory || !selectedService) return null;
+
+      return (
+        <AppointmentConfirmation
+          appointmentData={appointmentData}
+          category={selectedCategory}
+          service={selectedService}
+          additionalServices={selectedAdditionalServices}
+          totalDuration={totalDuration}
+          totalPrice={totalPrice}
+        />
+      );
+    }
+
+    return null;
   };
 
   return (
@@ -351,7 +451,7 @@ function AppointmentFlow({ onClose }) {
           </button>
         </div>
 
-        <AppointmentStepper activeStep={activeStep} />
+        <AppointmentStepper steps={steps} activeStep={activeStep} />
       </header>
 
       <main className="appointment-flow__content">{renderStep()}</main>
@@ -375,7 +475,7 @@ function AppointmentFlow({ onClose }) {
           <button
             type="button"
             onClick={handleConfirm}
-            disabled={false}
+            disabled={!isStepValid()}
             className="appointment-flow__button appointment-flow__button--primary appointment-flow__button--confirm"
           >
             Concluir
@@ -394,6 +494,24 @@ function AppointmentFlow({ onClose }) {
         )}
       </footer>
     </div>
+  );
+}
+
+function selectedServicesDuration(service, additionalServices) {
+  if (!service) return 0;
+
+  return [service, ...additionalServices].reduce(
+    (total, item) => total + item.durationMinutes,
+    0,
+  );
+}
+
+function selectedServicesPrice(service, additionalServices) {
+  if (!service) return 0;
+
+  return [service, ...additionalServices].reduce(
+    (total, item) => total + item.price,
+    0,
   );
 }
 

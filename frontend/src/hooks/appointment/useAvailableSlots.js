@@ -2,14 +2,15 @@ import { useEffect, useState } from "react";
 
 import { mockAvailableSlots } from "../../mocks/appointment";
 
-export default function useAvailableSlots(date, serviceId) {
+export default function useAvailableSlots(date, serviceIds = []) {
   const [result, setResult] = useState({
     requestKey: null,
     slots: [],
     error: null,
   });
 
-  const requestKey = date && serviceId ? `${serviceId}:${date}` : null;
+  const serviceIdsKey = serviceIds.length ? serviceIds.join(",") : null;
+  const requestKey = date && serviceIdsKey ? `${serviceIdsKey}:${date}` : null;
 
   useEffect(() => {
     if (!requestKey) return;
@@ -20,7 +21,10 @@ export default function useAvailableSlots(date, serviceId) {
       try {
         // TODO(API): Integrate with the available slots endpoint.
         // GET /api/appointments/available-slots/
-        // Params: { service_id: serviceId, date }
+        // Params: {
+        //   service_ids: requestKey.split(":")[0].split(",").map(Number),
+        //   date
+        // }
 
         const data = await Promise.resolve(mockAvailableSlots);
 

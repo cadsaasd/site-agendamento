@@ -2,15 +2,17 @@ import { useEffect, useState } from "react";
 
 import { getMockAvailableDates } from "../../mocks/appointment";
 
-export default function useAvailableDates(serviceId) {
+export default function useAvailableDates(serviceIds = []) {
   const [result, setResult] = useState({
-    serviceId: null,
+    requestKey: null,
     dates: [],
     error: null,
   });
 
+  const requestKey = serviceIds.length ? serviceIds.join(",") : null;
+
   useEffect(() => {
-    if (!serviceId) return;
+    if (!requestKey) return;
 
     let ignore = false;
 
@@ -18,13 +20,13 @@ export default function useAvailableDates(serviceId) {
       try {
         // TODO(API): Integrate with the available dates endpoint.
         // GET /api/appointments/available-dates/
-        // Params: { service_id: serviceId }
+        // Params: { service_ids: requestKey.split(",").map(Number) }
 
         const data = await Promise.resolve(getMockAvailableDates());
 
         if (!ignore) {
           setResult({
-            serviceId,
+            requestKey,
             dates: data,
             error: null,
           });
@@ -32,7 +34,7 @@ export default function useAvailableDates(serviceId) {
       } catch (err) {
         if (!ignore) {
           setResult({
-            serviceId,
+            requestKey,
             dates: [],
             error: err,
           });
@@ -45,16 +47,16 @@ export default function useAvailableDates(serviceId) {
     return () => {
       ignore = true;
     };
-  }, [serviceId]);
+  }, [requestKey]);
 
-  const hasService = Boolean(serviceId);
-  const isCurrentResult = result.serviceId === serviceId;
+  const hasServices = Boolean(requestKey);
+  const isCurrentResult = result.requestKey === requestKey;
 
   return {
-    dates: hasService && isCurrentResult ? result.dates : [],
+    dates: hasServices && isCurrentResult ? result.dates : [],
 
-    isLoading: hasService && !isCurrentResult,
+    isLoading: hasServices && !isCurrentResult,
 
-    error: hasService && isCurrentResult ? result.error : null,
+    error: hasServices && isCurrentResult ? result.error : null,
   };
 }
