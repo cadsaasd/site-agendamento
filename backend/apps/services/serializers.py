@@ -9,8 +9,8 @@ class ServiceSerializer(serializers.ModelSerializer):
         read_only=True
     )
 
-    category_slug = serializers.CharField(
-        source="category.slug",
+    category_id = serializers.CharField(
+        source="category.id",
         read_only=True
     )
 
@@ -25,7 +25,7 @@ class ServiceSerializer(serializers.ModelSerializer):
             "duration",
             "price",
             "category_name",
-            "category_slug",
+            "category_id",
             "additional_services"
         ]
 
