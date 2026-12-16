@@ -9,7 +9,9 @@ from .serializers import ServiceSerializer
 
 class ServiceListView(APIView):
     def get(self, request):
-        services = Service.objects.select_related("category")
+        services = Service.objects.select_related("category").prefetch_related(
+            "additional_services"
+        )
         serializer = ServiceSerializer(services, many=True)
 
         return Response(serializer.data)

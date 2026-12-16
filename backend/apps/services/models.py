@@ -22,5 +22,12 @@ class Service(models.Model):
         related_name='services'
     )
 
+    additional_services = models.ManyToManyField(
+        "self",
+        symmetrical=False,
+        blank=True,
+        related_name="available_for"
+    )
+
     def __str__(self):
         return f'{self.name}-{self.category}'
