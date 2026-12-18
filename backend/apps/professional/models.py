@@ -2,6 +2,7 @@
 from django.db import models
 from django.conf import settings
 from apps.services.models import Category
+from django.utils import timezone
 
 
 class Professional(models.Model):
@@ -9,16 +10,22 @@ class Professional(models.Model):
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE
     )
-    category = models.ForeignKey(
+    categories = models.ManyToManyField(
         Category,
-        on_delete=models.PROTECT,
         related_name="professionals"
     )
     is_active = models.BooleanField(default=True)
     is_service_provider = models.BooleanField(default=False)
 
     def __str__(self):
-        return f"{self.user.first_name} - {self.user.phone_number}"
+        categories = ", ".join(
+            self.categories.values_list("name", flat=True)
+        ) or "Sem categoria"
+
+        return (f"{self.user.first_name} - "
+                f"{self.user.phone_number} - "
+                f"{categories}"
+                )
 
 
 class ProfessionalSchedule(models.Model):
@@ -46,9 +53,15 @@ class ProfessionalSchedule(models.Model):
     end_time = models.TimeField(null=True, blank=True)
 
     def __str__(self):
+        professional = self.professional.user.first_name
+        weekday = self.get_weekday_display()
+
+        if self.is_day_off:
+            return f"{professional} - {weekday} - Folga"
+
         return (
-            f"{self.professional.user.first_name} - "
-            f"{self.get_weekday_display()}"
+            f"{professional} - {weekday}: "
+            f"{self.start_time:%H:%M} - {self.end_time:%H:%M}"
         )
 
     class Meta:
@@ -87,9 +100,13 @@ class ProfessionalBlockedPeriod(models.Model):
     end_datetime = models.DateTimeField()
 
     def __str__(self):
+        start = timezone.localtime(self.start_datetime)
+        end = timezone.localtime(self.end_datetime)
+
         return (
             f"{self.professional.user.first_name} - "
-            f"{self.start_datetime} - {self.end_datetime}"
+            f"{start:%d/%m/%Y %H:%M} - "
+            f"{end:%d/%m/%Y %H:%M}"
         )
 
     class Meta:
