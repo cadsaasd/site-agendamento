@@ -15,16 +15,16 @@ class ScheduleService:
 
         return schedules_by_weekday
 
-    def generate_times(self, start_time, end_time):
+    def generate_times(self, current_date, start_time, end_time):
         times = []
 
         current_time = datetime.combine(
-            datetime.today(),
+            current_date,
             start_time
         )
 
         end_datetime = datetime.combine(
-            datetime.today(),
+            current_date,
             end_time
         )
 
