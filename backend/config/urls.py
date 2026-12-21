@@ -9,6 +9,7 @@ urlpatterns: list[URLPattern | URLResolver] = [
     path("api-auth/", include("rest_framework.urls")),
     path("api/", include("apps.main.urls")),
     path("api/", include("apps.services.urls")),
+    path("api/", include("apps.appointment.urls")),
 ]
 
 urlpatterns += static(
