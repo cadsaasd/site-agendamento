@@ -30,7 +30,8 @@ class AppointmentView(APIView):
             )
 
         calendar = CalendarService().generate_calendar(
-            professional.id
+            professional.id,
+            31
         )
 
         return Response(calendar)

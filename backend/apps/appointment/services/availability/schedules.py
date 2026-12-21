@@ -23,12 +23,12 @@ class ScheduleService:
             start_time
         )
 
-        end_time = datetime.combine(
+        end_datetime = datetime.combine(
             datetime.today(),
             end_time
         )
 
-        while current_time < end_time:
+        while current_time < end_datetime:
             times.append(current_time.strftime("%H:%M"))
             current_time += timedelta(minutes=30)
 

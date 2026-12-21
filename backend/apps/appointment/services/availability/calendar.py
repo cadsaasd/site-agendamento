@@ -1,20 +1,21 @@
-from datetime import datetime, timedelta
+from datetime import timedelta
+from django.utils import timezone
 from .schedules import ScheduleService
 
 
 class CalendarService:
-    def generate_dates(self):
-        today = datetime.today().date()
+    def generate_dates(self, calendar_range):
+        today = timezone.localdate()
         dates = []
 
-        for day in range(1, 31):
+        for day in range(1, calendar_range + 1):
             current_date = today + timedelta(days=day)
             dates.append(current_date)
 
         return dates
 
-    def generate_calendar(self, professional_id):
-        dates = self.generate_dates()
+    def generate_calendar(self, professional_id, calendar_range):
+        dates = self.generate_dates(calendar_range)
         schedules_manager = ScheduleService()
         weekly_schedules = schedules_manager.get_schedules_by_weekday(
             professional_id
