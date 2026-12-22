@@ -4,24 +4,36 @@ from rest_framework import status
 from apps.professional.models import Professional
 
 from .services.availability.calendar import CalendarService
+from apps.services.models import Service
+from .serializers import AppointmentQuerySerializer
 
 # Create your views here.
+CALENDAR_RANGE_DAYS = 31
 
 
 class AppointmentView(APIView):
     def get(self, request):
-        category_id = request.query_params.get("category_id")
+        query_serializer = AppointmentQuerySerializer(
+            data=request.query_params
+        )
 
-        if not category_id:
+        query_serializer.is_valid(raise_exception=True)
+
+        service_id = query_serializer.validated_data["service_id"]
+
+        service = Service.objects.filter(pk=service_id).first()
+
+        if not service:
             return Response(
-                {"detail": "A categoria é obrigatória."},
-                status=status.HTTP_400_BAD_REQUEST
+                {"detail": "Serviço não encontrado."},
+                status=status.HTTP_404_NOT_FOUND
             )
 
         professional = Professional.objects.filter(
-           categories__id=category_id,
-           is_service_provider=True
-           ).first()
+            categories__id=service.category_id,
+            is_service_provider=True,
+            is_active=True
+        ).first()
 
         if not professional:
             return Response(
@@ -31,7 +43,7 @@ class AppointmentView(APIView):
 
         calendar = CalendarService().generate_calendar(
             professional.id,
-            31
+            CALENDAR_RANGE_DAYS
         )
 
         return Response(calendar)
