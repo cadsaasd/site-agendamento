@@ -10,7 +10,7 @@ import pytest
 
 from django.utils import timezone as django_timezone
 
-from apps.appointment.services.availability import calendar as calendar_module
+from apps.appointment.services.availability import calendar_service
 from apps.appointment.services.availability.schedules import ScheduleService
 
 from apps.professional.models import ProfessionalSchedule
@@ -23,7 +23,7 @@ from apps.professional.tests.factories import (
 
 def freeze_local_date(monkeypatch, today):
     monkeypatch.setattr(
-        calendar_module.timezone,
+        calendar_service.timezone,
         "localdate",
         lambda: today,
     )
@@ -52,7 +52,7 @@ def test_generate_dates_starts_on_following_day(monkeypatch):
         date(2026, 12, 31),
     )
 
-    calendar = calendar_module.CalendarService()
+    calendar = calendar_service.CalendarService()
 
     result = calendar.generate_dates(2)
 
@@ -67,7 +67,7 @@ def test_generate_dates_uses_local_date_instead_of_utc_date(
 ):
     with django_timezone.override("America/Sao_Paulo"):
         monkeypatch.setattr(
-            calendar_module.timezone,
+            calendar_service.timezone,
             "now",
             lambda: datetime(
                 2026, 12, 22, 2, 0,
@@ -75,7 +75,7 @@ def test_generate_dates_uses_local_date_instead_of_utc_date(
             ),
         )
 
-        calendar = calendar_module.CalendarService()
+        calendar = calendar_service.CalendarService()
 
         result = calendar.generate_dates(1)
 
@@ -95,7 +95,7 @@ def test_calendar_returns_empty_list_when_professional_has_no_schedule(
 
     professional = create_professional()
 
-    calendar = calendar_module.CalendarService()
+    calendar = calendar_service.CalendarService()
 
     result = calendar.generate_calendar(
         professional.id,
@@ -122,7 +122,7 @@ def test_calendar_returns_empty_list_for_day_off(monkeypatch):
         is_day_off=True,
     )
 
-    calendar = calendar_module.CalendarService()
+    calendar = calendar_service.CalendarService()
 
     result = calendar.generate_calendar(
         professional.id,
@@ -150,7 +150,7 @@ def test_calendar_ignores_schedule_from_different_weekday(
         weekday=ProfessionalSchedule.Weekday.MONDAY,
     )
 
-    calendar = calendar_module.CalendarService()
+    calendar = calendar_service.CalendarService()
 
     result = calendar.generate_calendar(
         professional.id,
@@ -177,7 +177,7 @@ def test_calendar_does_not_use_another_professionals_schedule(
         weekday=ProfessionalSchedule.Weekday.TUESDAY,
     )
 
-    calendar = calendar_module.CalendarService()
+    calendar = calendar_service.CalendarService()
 
     result = calendar.generate_calendar(
         professional.id,
@@ -203,7 +203,7 @@ def test_calendar_includes_sunday_when_professional_has_schedule(
         weekday=ProfessionalSchedule.Weekday.SUNDAY,
     )
 
-    calendar = calendar_module.CalendarService()
+    calendar = calendar_service.CalendarService()
 
     result = calendar.generate_calendar(
         professional.id,

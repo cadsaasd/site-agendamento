@@ -3,7 +3,7 @@ from rest_framework.response import Response
 from rest_framework import status
 from apps.professional.models import Professional
 
-from .services.availability.calendar import CalendarService
+from .services.availability.calendar_service import CalendarService
 from apps.services.models import Service
 from .serializers import AppointmentQuerySerializer
 
