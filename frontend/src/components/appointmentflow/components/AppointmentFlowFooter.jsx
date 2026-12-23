@@ -8,8 +8,8 @@ import {
 export default function AppointmentFlowFooter({
   activeStep,
   totalSteps,
-  isLoading,
-  isStepValid,
+  canContinue,
+  isSubmitting,
   onBack,
   onNext,
   onConfirm,
@@ -19,7 +19,7 @@ export default function AppointmentFlowFooter({
       <button
         type="button"
         onClick={onBack}
-        disabled={activeStep === 0}
+        disabled={activeStep === 0 || isSubmitting}
         className="appointment-flow__button appointment-flow__button--outline"
       >
         <FontAwesomeIcon icon={faChevronLeft} />
@@ -34,17 +34,17 @@ export default function AppointmentFlowFooter({
         <button
           type="button"
           onClick={onConfirm}
-          disabled={!isStepValid()}
+          disabled={isSubmitting}
           className="appointment-flow__button appointment-flow__button--primary appointment-flow__button--confirm"
         >
-          Concluir
+          {isSubmitting ? "Enviando..." : "Concluir"}
           <FontAwesomeIcon icon={faCheck} />
         </button>
       ) : (
         <button
           type="button"
           onClick={onNext}
-          disabled={!isStepValid() || isLoading}
+          disabled={!canContinue}
           className="appointment-flow__button appointment-flow__button--primary"
         >
           Continuar

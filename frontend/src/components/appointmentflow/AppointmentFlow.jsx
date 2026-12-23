@@ -10,48 +10,12 @@ import AppointmentFlowFooter from "./components/AppointmentFlowFooter";
 import "./AppointmentFlow.css";
 
 function AppointmentFlow({ onClose }) {
-  const {
-    activeStep,
-    appointmentData,
-    steps,
+  const flow = useAppointmentFlow();
+  const { steps, activeStep } = flow;
 
-    categories,
-    services,
-    additionalServices,
-    selectedCategory,
-    selectedService,
-    selectedAdditionalServices,
-    hasAdditionalServices,
-
-    dates,
-    slots,
-    datesLoading,
-    slotsLoading,
-    datesError,
-    slotsError,
-
-    servicesLoading,
-    servicesError,
-    refetch,
-
-    totalDuration,
-    totalPrice,
-
-    dateStepIndex,
-    confirmationStepIndex,
-
-    isLoading,
-    isStepValid,
-
-    handleCategorySelect,
-    handleServiceSelect,
-    handleAdditionalServiceToggle,
-    handleDateSelect,
-    handleTimeSelect,
-    handleNext,
-    handleBack,
-    handleConfirm,
-  } = useAppointmentFlow();
+  const handleConfirm = async () => {
+    if (await flow.handleConfirm()) onClose();
+  };
 
   return (
     <div className="appointment-flow">
@@ -83,44 +47,25 @@ function AppointmentFlow({ onClose }) {
       </header>
 
       <main className="appointment-flow__content">
-        <AppointmentStepContent
-          activeStep={activeStep}
-          appointmentData={appointmentData}
-          categories={categories}
-          services={services}
-          additionalServices={additionalServices}
-          selectedCategory={selectedCategory}
-          selectedService={selectedService}
-          selectedAdditionalServices={selectedAdditionalServices}
-          hasAdditionalServices={hasAdditionalServices}
-          dates={dates}
-          slots={slots}
-          datesLoading={datesLoading}
-          slotsLoading={slotsLoading}
-          datesError={datesError}
-          slotsError={slotsError}
-          servicesLoading={servicesLoading}
-          servicesError={servicesError}
-          refetch={refetch}
-          totalDuration={totalDuration}
-          totalPrice={totalPrice}
-          dateStepIndex={dateStepIndex}
-          confirmationStepIndex={confirmationStepIndex}
-          handleCategorySelect={handleCategorySelect}
-          handleServiceSelect={handleServiceSelect}
-          handleAdditionalServiceToggle={handleAdditionalServiceToggle}
-          handleDateSelect={handleDateSelect}
-          handleTimeSelect={handleTimeSelect}
-        />
+        <AppointmentStepContent flow={flow} />
+
+        {flow.submitError && (
+          <p
+            className="appointment-flow__message appointment-flow__message--error"
+            role="alert"
+          >
+            Não foi possível concluir o agendamento.
+          </p>
+        )}
       </main>
 
       <AppointmentFlowFooter
         activeStep={activeStep}
         totalSteps={steps.length}
-        isLoading={isLoading}
-        isStepValid={isStepValid}
-        onBack={handleBack}
-        onNext={handleNext}
+        canContinue={flow.canContinue}
+        isSubmitting={flow.isSubmitting}
+        onBack={flow.handleBack}
+        onNext={flow.handleNext}
         onConfirm={handleConfirm}
       />
     </div>
