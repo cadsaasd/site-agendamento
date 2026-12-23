@@ -87,7 +87,8 @@ INSTALLED_APPS = [
     "apps.accounts.apps.AccountsConfig",
     "apps.main.apps.MainConfig",
     "apps.services.apps.ServicesConfig",
-    "apps.professional.apps.ProfessionalConfig"
+    "apps.professional.apps.ProfessionalConfig",
+    "apps.appointment.apps.AppointmentConfig"
 ]
 
 AUTH_USER_MODEL = "accounts.User"

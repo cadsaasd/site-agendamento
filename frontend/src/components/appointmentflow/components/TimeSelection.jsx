@@ -18,7 +18,7 @@ function TimeSelection({ slots, selectedTime, onSelect, isLoading, error }) {
   if (!slots.length) {
     return (
       <p className="appointment-flow__message">
-        Nenhum horário disponível nesta data.
+        Não há horários neste dia. Que tal escolher outra data?
       </p>
     );
   }
