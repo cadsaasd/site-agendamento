@@ -1,7 +1,7 @@
 from datetime import datetime, timedelta
 from django.utils import timezone
 from .schedules import ScheduleService
-from .availability import AvailabilityLogic
+from .availability import AvailabilityRepository
 
 
 class CalendarService:
@@ -9,7 +9,7 @@ class CalendarService:
         self.today = timezone.localdate()
         self.professional_id = professional_id
         self.schedules_manager = ScheduleService()
-        self.availability_logic = AvailabilityLogic(professional_id)
+        self.availability_repository = AvailabilityRepository(professional_id)
 
     def generate_dates(self, calendar_range):
 
@@ -59,10 +59,12 @@ class CalendarService:
         )
 
         appointments_by_date = (
-            self.availability_logic.get_appointments_by_date(dates)
+            self.availability_repository.get_appointments_by_date(dates)
         )
 
-        blocked_periods = self.availability_logic.get_blocked_periods(dates)
+        blocked_periods = self.availability_repository.get_blocked_periods(
+            dates
+        )
 
         calendar = {}
 

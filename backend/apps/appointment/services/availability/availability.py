@@ -4,7 +4,7 @@ from apps.professional.models import ProfessionalBlockedPeriod
 from datetime import timedelta
 
 
-class AvailabilityLogic:
+class AvailabilityRepository:
     def __init__(self, professional_id):
         self.professional_id = professional_id
 
