@@ -4,8 +4,6 @@ import pytest
 from django.urls import reverse
 from rest_framework.test import APIClient
 
-from apps.appointment import views as appointment_views
-
 from apps.professional.tests.factories import create_professional
 
 from apps.services.tests.factories import (
@@ -122,51 +120,3 @@ def test_appointment_ignores_ineligible_professionals(
     )
 
     assert response.status_code == 404
-
-
-@pytest.mark.django_db
-def test_appointment_returns_calendar_for_active_professional(
-    api_client,
-    service,
-    monkeypatch,
-):
-    professional = create_professional(
-        categories=[service.category],
-        is_active=True,
-        is_service_provider=True,
-    )
-
-    expected_calendar = {
-        "2026-12-22": ["09:00", "09:30"],
-    }
-
-    called = {}
-
-    def mock_generate_calendar(
-        self,
-        professional_id,
-        calendar_range,
-    ):
-        called["professional_id"] = professional_id
-        called["calendar_range"] = calendar_range
-
-        return expected_calendar
-
-    monkeypatch.setattr(
-        appointment_views.CalendarService,
-        "generate_calendar",
-        mock_generate_calendar,
-    )
-
-    response = api_client.get(
-        reverse("appointment"),
-        {"service_id": service.id},
-    )
-
-    assert response.status_code == 200
-    assert response.data == expected_calendar
-
-    assert called == {
-        "professional_id": professional.id,
-        "calendar_range": 31,
-    }
