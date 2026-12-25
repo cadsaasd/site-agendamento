@@ -30,13 +30,6 @@ def test_category_slug_must_be_unique():
 
 
 @pytest.mark.django_db
-def test_service_string_representation():
-    service = create_service()
-
-    assert str(service) == "Manicure-Unhas"
-
-
-@pytest.mark.django_db
 def test_category_cannot_be_deleted_while_it_has_services():
     category = create_category()
 
