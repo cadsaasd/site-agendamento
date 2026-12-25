@@ -1,21 +1,25 @@
 import api from "./api";
 
 // Returns { "YYYY-MM-DD": ["HH:MM", ...] }. Days off come as an empty array.
-async function getCalendar(serviceId) {
+async function getCalendar(serviceId, ...additionalIds) {
   const { data } = await api.get("/api/appointment/", {
-    params: { service_id: serviceId },
+    params: {
+      service_id: serviceId,
+      additional_service_ids: additionalIds,
+    },
+    paramsSerializer: { indexes: null },
   });
+
   return data;
 }
 
-// Additional services are not supported by this endpoint yet.
 export async function getAvailableDates(serviceIds) {
-  const calendar = await getCalendar(serviceIds[0]);
+  const calendar = await getCalendar(...serviceIds);
   return Object.keys(calendar);
 }
 
 export async function getAvailableSlots(date, serviceIds) {
-  const calendar = await getCalendar(serviceIds[0]);
+  const calendar = await getCalendar(...serviceIds);
   return calendar[date] ?? [];
 }
 
