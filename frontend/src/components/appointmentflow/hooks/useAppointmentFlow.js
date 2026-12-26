@@ -134,17 +134,19 @@ export default function useAppointmentFlow() {
   );
 
   // Availability.
+  const availabilityIds = currentStep === "datetime" ? selectedServiceIds : [];
+
   const {
     data: dates,
     isLoading: datesLoading,
     error: datesError,
-  } = useAvailableDates(selectedServiceIds);
+  } = useAvailableDates(availabilityIds);
 
   const {
     data: slots,
     isLoading: slotsLoading,
     error: slotsError,
-  } = useAvailableSlots(appointmentData.date, selectedServiceIds);
+  } = useAvailableSlots(appointmentData.date, availabilityIds);
 
   // Stores a choice and resets whatever depended on it.
   const choose = (field, value) => {
