@@ -12,7 +12,7 @@ class AppointmentQuerySerializer(serializers.Serializer):
     )
 
     additional_service_ids = serializers.ListField(
-        child=serializers.IntegerField(min_value=1),
+        child=serializers.IntegerField(min_value=1, max_value=2**63 - 1),
         required=False,
         default=list
     )

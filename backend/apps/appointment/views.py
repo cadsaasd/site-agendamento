@@ -12,14 +12,15 @@ CALENDAR_RANGE_DAYS = 31
 
 class AppointmentView(APIView):
     def get(self, request):
-        query_serializer = AppointmentQuerySerializer(
-            data={
-                "service_id": request.query_params.get("service_id"),
-                "additional_service_ids": request.query_params.getlist(
-                    "additional_service_ids"
-                )
-            }
-        )
+        data = {
+            "additional_service_ids": request.query_params.getlist(
+                "additional_service_ids"
+            ),
+        }
+        if "service_id" in request.query_params:
+            data["service_id"] = request.query_params["service_id"]
+
+        query_serializer = AppointmentQuerySerializer(data=data)
 
         query_serializer.is_valid(raise_exception=True)
 

@@ -66,6 +66,7 @@ def test_serializer_rejects_invalid_service_id(data, expected_error):
         ["0"],
         ["-1"],
         "4",
+        [str(2**63)],
     ],
 )
 def test_serializer_rejects_invalid_additional_service_ids(

@@ -29,7 +29,7 @@ def test_appointment_requires_service_id(api_client):
     response = api_client.get(reverse("appointment"))
 
     assert response.status_code == 400
-    assert "service_id" in response.data
+    assert response.data["service_id"] == ["Informe o serviço."]
 
 
 @pytest.mark.parametrize(
