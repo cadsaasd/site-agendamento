@@ -1,3 +1,4 @@
+from django.core.exceptions import ValidationError
 from django.db import models
 from apps.services.models import Service
 from apps.professional.models import Professional
@@ -39,6 +40,31 @@ class Appointment(models.Model):
 
     class Meta:
         ordering = ["start_datetime"]
+
+    def clean(self):
+        super().clean()
+
+        if not self.start_datetime or not self.end_datetime:
+            return
+
+        if self.end_datetime <= self.start_datetime:
+            raise ValidationError(
+                {"end_datetime": "O fim deve ser depois do início."}
+            )
+
+        if not self.professional_id or self.status == self.Status.CANCELLED:
+            return
+
+        overlapping = Appointment.objects.filter(
+            professional_id=self.professional_id,
+            start_datetime__lt=self.end_datetime,
+            end_datetime__gt=self.start_datetime,
+        ).exclude(pk=self.pk).exclude(status=self.Status.CANCELLED)
+
+        if overlapping.exists():
+            raise ValidationError(
+                "O profissional já tem um agendamento nesse horário."
+            )
 
     def __str__(self):
         return f"Agendamento - {self.professional}"
