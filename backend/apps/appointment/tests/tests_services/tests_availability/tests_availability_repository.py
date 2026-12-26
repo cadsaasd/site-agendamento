@@ -93,6 +93,7 @@ def test_get_appointments_by_date_groups_non_cancelled_appointments():
 
 
 @pytest.mark.django_db
+@pytest.mark.filterwarnings("error::RuntimeWarning")
 def test_get_blocked_periods_returns_only_periods_overlapping_date_range():
     professional = create_professional()
     another_professional = create_professional()
@@ -170,3 +171,19 @@ def test_get_blocked_periods_returns_only_periods_overlapping_date_range():
         crossing_start_boundary,
         crossing_end_boundary,
     }
+
+
+@pytest.mark.django_db
+def test_get_appointments_by_date_uses_local_date_for_evening_appointments():
+    professional = create_professional()
+    day = date(2026, 12, 22)
+    start = local_datetime(day, 21)
+    end = local_datetime(day, 22)
+
+    create_appointment(professional, start, end)
+
+    result = AvailabilityRepository(
+        professional.id
+    ).get_appointments_by_date([day])
+
+    assert result == {day: [(start, end)]}
